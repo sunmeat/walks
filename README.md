@@ -14,3 +14,6 @@ OSM data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 
 ## Version 0.3
 Default walking speed 3 m/s, adjustable 1.8 / 3 / 5 / 8 m/s, Shift sprint, persistent selection. The verified OSM snapshot is now bundled and preferred over a fictional demo. Height and level tags take precedence; missing values are estimated by building type. Added roof, facade, door, balcony, paving, curb and tree details, procedural textures and optional Poly Haven maps. No exact facade survey.
+
+## Version 0.4
+Minecraft-inspired 64 m spatial chunks, nearest-first progressive geometry construction, local collision grids, chunk visibility and distant mesh disposal. Eco/Balance/HD control render radius and resolution; Eco automatically lowers pixel ratio on slow frames. Mobile uses lightweight Lambert shading, low-poly foliage, local procedural textures and no live PBR downloads. FPS is displayed. Actual device performance still needs measurement.
