@@ -13,11 +13,23 @@ concurrency:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/cache/restore@v4
+        with:
+          path: .fontan-cache-v2
+          key: fontan-tiles-v2-${{ github.run_id }}
+          restore-keys: fontan-tiles-v2-
       - name: Download and validate expanded OSM map
         run: python scripts/fetch-fontan.py
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .fontan-cache-v2
+          key: fontan-tiles-v2-${{ github.run_id }}
       - name: Commit validated snapshot
         run: |
           git config user.name 'github-actions[bot]'
