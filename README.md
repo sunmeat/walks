@@ -26,3 +26,6 @@ Eight deterministic facade profiles based on OSM building material and height wh
 
 ## Version 0.7 — Garden fences
 Six styles: white picket, decorative iron, sage picket, hedge, wood privacy and limestone wall. Mapped barrier material/height is used where available. Reconstructed frontages have stone or capped posts, walkable entrance gaps, inward-open decorative gates, driveway openings, garden paths, flowering shrubs and occasional wisteria arches. The slats and ironwork use shared alpha-tested texture panels instead of hundreds of solid pickets; nearby details and shrubs use existing chunk batches. Added structures are illustrative, not surveyed. No external asset requests. Device and visual testing remain outstanding.
+
+## Version 0.8 — Gardens
+Deterministic garden layouts adjacent to reconstructed residential frontages: lawns, bordered multicolour flower beds, paved seating terraces, benches, patio tables and chairs, open pergolas with flowering vines. Placement checks against indexed roads, buildings, fences and other reserved garden zones; entrance centre paths remain open. Furniture and pergola posts have local collision records. Existing chunk streaming and detail instancing are retained; no new external asset requests. Garden layouts are artistic reconstructions, not actual property surveys. Device/browser testing remains outstanding.
