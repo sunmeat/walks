@@ -20,3 +20,6 @@ Minecraft-inspired 64 m spatial chunks, nearest-first progressive geometry const
 
 ## Version 0.5
 Spawn prioritizes OSM way 31515691 (1-й Китобійний провулок). Road spatial index prevents tree trunks and low vegetation from being generated on mapped roads and paths. Added procedural neighborhood infill (up to 250 houses near spawn, subject to clearance checks; marked on minimap and counted separately), Wisteria Lane-inspired white picket and metal fences, trimmed hedges and flowers, with openings for entrances. These are aesthetic reconstructions, not verified property boundaries. Five movement speeds 2.2/4.5/8/14/22 m/s. Retains chunk streaming and lightweight graphics.
+
+## Version 0.6 — Facades
+Eight deterministic facade profiles based on OSM building material and height when tagged, five roof materials, shared 256 px window/door/AC textures, painted glass reflections and curtains, entry steps, awnings, premium porch columns, balcony rails, downpipes and weathered walls. Close-range detail instances are separated from basic chunk geometry and hidden at a distance. No external texture requests or per-building texture allocations. Textures and architecture are artistic reconstructions; not photos of real properties. Browser/device testing remains outstanding.
