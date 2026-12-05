@@ -23,3 +23,6 @@ Spawn prioritizes OSM way 31515691 (1-й Китобійний провулок).
 
 ## Version 0.6 — Facades
 Eight deterministic facade profiles based on OSM building material and height when tagged, five roof materials, shared 256 px window/door/AC textures, painted glass reflections and curtains, entry steps, awnings, premium porch columns, balcony rails, downpipes and weathered walls. Close-range detail instances are separated from basic chunk geometry and hidden at a distance. No external texture requests or per-building texture allocations. Textures and architecture are artistic reconstructions; not photos of real properties. Browser/device testing remains outstanding.
+
+## Version 0.7 — Garden fences
+Six styles: white picket, decorative iron, sage picket, hedge, wood privacy and limestone wall. Mapped barrier material/height is used where available. Reconstructed frontages have stone or capped posts, walkable entrance gaps, inward-open decorative gates, driveway openings, garden paths, flowering shrubs and occasional wisteria arches. The slats and ironwork use shared alpha-tested texture panels instead of hundreds of solid pickets; nearby details and shrubs use existing chunk batches. Added structures are illustrative, not surveyed. No external asset requests. Device and visual testing remain outstanding.
