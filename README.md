@@ -32,3 +32,6 @@ Deterministic garden layouts adjacent to reconstructed residential frontages: la
 
 ## Version 0.9 — Living spring
 Procedural chestnut, apricot/cherry, lilac and deciduous tree silhouettes with branching trunks and clustered blooms; OSM species/genus used when recognized. Lightweight instanced 3D grass and yellow dandelion-like flowers at verges and lawns, with road/building/fence/garden checks. Shared vertex-shader wind animates crowns and grass, nearby chunks contain grass LOD, and a fixed small camera-local petal pool pauses at low FPS. No new asset downloads. Vegetation is an artistic reconstruction; browser shader and physical Android testing remain outstanding.
+
+## Version 0.10 — Private-sector streets
+Surface and sidewalk tags now influence asphalt, dirt, gravel, paving and shoulders; sidewalks are not invented on minor streets with missing or negative tags. Lane markings only appear on explicitly marked wider roads. Reconstructed manhole covers, asphalt repairs, utility poles, occasional lamps and sagging overhead wires, plus Ukrainian street names from OSM on signs. Pole locations and other street furniture are approximations, not real utility surveys; no traffic signals added. All assets generated locally and streamed in chunks. JavaScript syntax checked; device and shader testing outstanding.
