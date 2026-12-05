@@ -29,3 +29,6 @@ Six styles: white picket, decorative iron, sage picket, hedge, wood privacy and 
 
 ## Version 0.8 — Gardens
 Deterministic garden layouts adjacent to reconstructed residential frontages: lawns, bordered multicolour flower beds, paved seating terraces, benches, patio tables and chairs, open pergolas with flowering vines. Placement checks against indexed roads, buildings, fences and other reserved garden zones; entrance centre paths remain open. Furniture and pergola posts have local collision records. Existing chunk streaming and detail instancing are retained; no new external asset requests. Garden layouts are artistic reconstructions, not actual property surveys. Device/browser testing remains outstanding.
+
+## Version 0.9 — Living spring
+Procedural chestnut, apricot/cherry, lilac and deciduous tree silhouettes with branching trunks and clustered blooms; OSM species/genus used when recognized. Lightweight instanced 3D grass and yellow dandelion-like flowers at verges and lawns, with road/building/fence/garden checks. Shared vertex-shader wind animates crowns and grass, nearby chunks contain grass LOD, and a fixed small camera-local petal pool pauses at low FPS. No new asset downloads. Vegetation is an artistic reconstruction; browser shader and physical Android testing remain outstanding.
