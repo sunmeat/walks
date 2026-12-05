@@ -11,3 +11,6 @@ The app checks the previous validated local cache, then data/odesa.json, then tw
 WASD / arrows, mouse pointer lock, touch direction pad and drag, menu, map, sun/cloud, Eco/HD, optional synthesized step sound, distance. Roofs, fences, windows, trees and streetlights are reconstructed; unmapped architecture, textures, vegetation and heights are not exact. Meshes are grouped by material to reduce draw calls. Real photo facades and terrain remain future work.
 
 OSM data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL; optional materials [Poly Haven](https://polyhaven.com/license), CC0. No Google Street View imagery is extracted.
+
+## Version 0.3
+Default walking speed 3 m/s, adjustable 1.8 / 3 / 5 / 8 m/s, Shift sprint, persistent selection. The verified OSM snapshot is now bundled and preferred over a fictional demo. Height and level tags take precedence; missing values are estimated by building type. Added roof, facade, door, balcony, paving, curb and tree details, procedural textures and optional Poly Haven maps. No exact facade survey.
