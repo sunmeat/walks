@@ -1,23 +1,13 @@
-# Walks — Odesa
+# Walks — Одесса
+Browser-based first-person spring walk. Real OSM geometry when available; a separately labelled fictional demonstration district is immediately playable otherwise.
 
-A browser-based first-person spring walk around Kitobiina Street, Odesa, Ukraine.
+## Run / Android
+Deploy the repository as a static website (Vercel or GitHub Pages). No API key or build step needed. Chrome on Android: open the HTTPS website, choose Install on Android or Chrome menu → Add to Home screen / Install app. Manifest and service worker are included. Offline use needs a successful online first visit to cache the Three.js modules. Storage eviction and browser install support vary.
 
-## Run
+## Map
+The app checks the previous validated local cache, then data/odesa.json, then two public Overpass endpoints. Only data containing buildings and a named Kitobiina road is accepted. The demo is never labelled real. To bundle real data, run GitHub Actions → Refresh Odesa map snapshot → Run workflow, or run python scripts/fetch-map.py and commit the output. The workflow also runs when its definition is pushed, subject to GitHub event/permission rules. No actual OSM snapshot is included until the download succeeds. Public endpoint access and data coverage are not guaranteed. No tracking or private address is used.
 
-Serve the repository as a static site (Vercel, GitHub Pages from main/root, or `python -m http.server 8000` and open `http://localhost:8000`). No API key or build step is required for the prototype. Internet access is required for Three.js and the initial map download. On desktop, click Start, use WASD / arrows, mouse, Shift to run, Escape to release the mouse. On touch screens use the direction pad and drag the scene to look around.
+## Features
+WASD / arrows, mouse pointer lock, touch direction pad and drag, menu, map, sun/cloud, Eco/HD, optional synthesized step sound, distance. Roofs, fences, windows, trees and streetlights are reconstructed; unmapped architecture, textures, vegetation and heights are not exact. Meshes are grouped by material to reduce draw calls. Real photo facades and terrain remain future work.
 
-## Data and fidelity
-
-- [OpenStreetMap](https://www.openstreetmap.org/copyright): ODbL map data, queried from public Overpass API instances, cached locally for seven days where browser storage permits. Public servers may rate-limit or be unavailable. Buildings and roads are reconstructed from mapped ways; multipolygon relations and terrain elevations are not implemented.
-- [Poly Haven](https://polyhaven.com/license): optional CC0 surface maps (worn_asphalt, plaster_brick_01, brick_wall_04), with generated textures as fallback. External asset availability is not guaranteed.
-- Building heights are taken from tags where present, otherwise estimated. Facades, windows, roof details, unmapped vegetation and road widths without tags are procedural approximations. Only mapped barriers are rendered. This is not a surveyed digital twin, live street imagery or a historical record.
-- The starting area is a public street near Kitobiina, not a specific private residence. There is no user geolocation or tracking.
-
-## Next steps
-
-1. Validate street-level photo coverage in Mapillary or KartaView and obtain appropriate licenses for any facade imagery; do not extract Google Street View images as game textures.
-2. Add offline OSM snapshot, relation geometry, terrain, pitched roofs, street-level architecture and additional PBR material maps.
-3. Merge static meshes and stream spatial chunks; benchmark mobile devices.
-4. Add spring ambient audio, trees, blossoms and a separate licensed panorama mode where coverage exists.
-
-The initial prototype has not been browser-tested in the development environment.
+OSM data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL; optional materials [Poly Haven](https://polyhaven.com/license), CC0. No Google Street View imagery is extracted.
