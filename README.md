@@ -17,3 +17,6 @@ Default walking speed 3 m/s, adjustable 1.8 / 3 / 5 / 8 m/s, Shift sprint, persi
 
 ## Version 0.4
 Minecraft-inspired 64 m spatial chunks, nearest-first progressive geometry construction, local collision grids, chunk visibility and distant mesh disposal. Eco/Balance/HD control render radius and resolution; Eco automatically lowers pixel ratio on slow frames. Mobile uses lightweight Lambert shading, low-poly foliage, local procedural textures and no live PBR downloads. FPS is displayed. Actual device performance still needs measurement.
+
+## Version 0.5
+Spawn prioritizes OSM way 31515691 (1-й Китобійний провулок). Road spatial index prevents tree trunks and low vegetation from being generated on mapped roads and paths. Added procedural neighborhood infill (up to 250 houses near spawn, subject to clearance checks; marked on minimap and counted separately), Wisteria Lane-inspired white picket and metal fences, trimmed hedges and flowers, with openings for entrances. These are aesthetic reconstructions, not verified property boundaries. Five movement speeds 2.2/4.5/8/14/22 m/s. Retains chunk streaming and lightweight graphics.
