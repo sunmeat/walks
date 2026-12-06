@@ -54,5 +54,8 @@ Spatial chunk lookup rather than scanning the entire world, forward-prioritized 
 ## Version 0.16 — Terrain
 Local elevation mesh, bilinear DEM sampling, procedural hills fallback labeled in HUD, elevation-following roads, surfaces, vegetation, camera, sound and lighting, rigid house platforms with foundations and rigid parked cars. Coast slopes approach sea level when the expanded coastline is available. Separate GitHub Actions workflow fetches AWS/Mapzen Terrarium elevation tiles and publishes a compact 24 m sampling grid; resolution is not survey accuracy. Demo remains flat; real-world terrain source status is displayed. No actual terrain download or physical-device visual testing confirmed at initial commit. JavaScript syntax checked.
 
-## Version 0.17 — Memory Corner
-Collision-checked fictional spring lane connected near the original first Kitobiinyi lane spawn, a handcrafted two-storey landmark house with balcony, columns, paved approach and flowering paulownia with clustered lilac blossoms. Narrow reconstructed walkways with paving and curbs where clear of mapped buildings, fences and intersecting roads; protect walking strips from grass, utility poles and parked vehicles. More varied modest private house proportions, mostly one or two storeys when levels are unknown. The special lane and reconstructed sidewalks/facades are illustrative rather than actual surveyed geography. If no clear site is found on a changed map, the original spawn remains. JavaScript syntax checked; actual browser/device visual tests remain outstanding.
+## Version 0.17 — Historical update
+The bespoke residential scene from this version has been retired. Public builds use ordinary map buildings and non-personal public destinations.
+
+## Version 0.40 — Privacy
+Removed the bespoke residential scene and its dedicated destination from the public build. Normal public OSM building footprints remain. No private residence is to be identified or specially reconstructed. PWA cache v40.
