@@ -600,7 +600,27 @@ function mappedTramRuns(elements,ways,covered){
  if(!chain.length){const next=mapped.get(members[i+1]?.ref)?.geometry;if(next&&(same(pts[0],next[0])||same(pts[0],next.at(-1)))&&!(same(pts.at(-1),next[0])||same(pts.at(-1),next.at(-1))))pts=pts.slice().reverse()}
  for(let j=1;j<pts.length;j++){const A=pts[j-1],B=pts[j],mid={lat:(A.lat+B.lat)/2,lon:(A.lon+B.lon)/2};if(!covered(A)||!covered(B)||!covered(mid)){flush();continue}if(chain.length&&!same(chain.at(-1),A))flush();if(!chain.length)chain.push(A);chain.push(B);ids.push(way.id)}
  }flush();
- }return runs;
+ }
+ if(!runs.some(r=>r.ref==='27')){const reconstructed=route27Corridor(ways,covered);if(reconstructed)runs.push(reconstructed)}
+ return runs;
+}
+// Route 27 corridor reconstruction: known stop positions from the bundled OSM stops,
+// route sequence from published transit references. Never add a missing rail edge.
+function route27Corridor(ways,covered){
+ const anchors=[{lat:46.4143917,lon:30.7272363,name:'5-а ст. Люстдорфської дороги'},{lat:46.4054141,lon:30.7305496,name:'6-а ст. Люстдорфської дороги'},{lat:46.3990854,lon:30.7332314,name:'7-а ст. Люстдорфської дороги'},{lat:46.3940527,lon:30.7347873,name:'8-а ст. Люстдорфської дороги'},{lat:46.386592,lon:30.7314106,name:'9-а ст. Люстдорфської дороги'},{lat:46.3853928,lon:30.726199,name:'10-а ст. Люстдорфської дороги'},{lat:46.384128,lon:30.7206335,name:'Архітекторська'}];
+ if(!anchors.every(covered))return null;
+ const key=p=>p.lat.toFixed(7)+','+p.lon.toFixed(7),graph=new Map(),points=new Map();
+ const edge=(a,b,id)=>{const A=key(a),B=key(b);if(A===B)return;const p=toLocal(a),q=toLocal(b);points.set(A,p);points.set(B,q);if(!graph.has(A))graph.set(A,[]);graph.get(A).push({to:B,len:p.distanceTo(q),id})};
+ for(const e of ways){const t=e.tags||{};if(t.railway!=='tram'||['yard','siding'].includes(t.service))continue;const g=e.geometry;for(let i=1;i<g.length;i++){const a=g[i-1],b=g[i];if(!covered(a)||!covered(b)||!covered({lat:(a.lat+b.lat)/2,lon:(a.lon+b.lon)/2}))continue;if(t.oneway!=='-1')edge(a,b,e.id);if(t.oneway!=='yes')edge(b,a,e.id)}}
+ if(!points.size)return null;
+ const near=(p)=>[...points].map(([k,q])=>({k,d:q.distanceTo(p)})).filter(v=>v.d<55).sort((a,b)=>a.d-b.d).slice(0,4);
+ const first=near(toLocal(anchors[0])),last=near(toLocal(anchors.at(-1))),endKeys=new Set(last.map(x=>x.k));if(!first.length||!last.length)return null;
+ const dist=new Map(first.map(v=>[v.k,v.d])),prev=new Map(),open=new Set(first.map(v=>v.k));let end=null;
+ while(open.size){let u=null,best=Infinity;for(const k of open){if(dist.get(k)<best){best=dist.get(k);u=k}}open.delete(u);if(endKeys.has(u)){end=u;break}for(const e of graph.get(u)||[]){const d=best+e.len;if(d<(dist.get(e.to)??Infinity)){dist.set(e.to,d);prev.set(e.to,{from:u,id:e.id});open.add(e.to)}}}
+ if(!end)return null;const ids=[],seq=[end];while(prev.has(seq.at(-1))){const v=prev.get(seq.at(-1));ids.push(v.id);seq.push(v.from)}if(seq.length<2)return null;
+ const path=actorPath(seq.reverse().map(k=>points.get(k).clone()));if(path.total<2800||path.total>5500)return null;
+ const stops=anchors.map(a=>({...closestPathDistance(path,toLocal(a)),name:a.name}));if(stops.some((v,i)=>v.gap>35||i&&v.at<=stops[i-1].at))return null;
+ return {ref:'27',relation:null,from:'5-а ст. Люстдорфської дороги',to:'Архітекторська · реконструкція ділянки',path,ids:[...new Set(ids)],stops:stops.filter(v=>v.at>1&&v.at<path.total-1),closed:false,reconstructed:true};
 }
 const routeSignCache=new Map();
 function addTramRouteSigns(g,ref){if(!routeSignCache.has(ref)){const c=document.createElement('canvas');c.width=128;c.height=64;const x=c.getContext('2d');x.fillStyle='#182623';x.fillRect(0,0,128,64);x.fillStyle='#ffe46b';x.font='bold 48px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(ref,64,32);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;routeSignCache.set(ref,new T.MeshBasicMaterial({map:tex}))}const material=routeSignCache.get(ref);for(const z of [-6.55,6.55]){const sign=new T.Mesh(new T.PlaneGeometry(1.05,.48),material);sign.position.set(0,2.84,z);sign.rotation.y=z<0?Math.PI:0;g.add(sign)}for(const side of [-1,1]){const sign=new T.Mesh(new T.PlaneGeometry(.84,.40),material);sign.position.set(side*1.28,2.79,4.9);sign.rotation.y=side*Math.PI/2;g.add(sign)}}
