@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -42,6 +42,7 @@ jobs:
                 const context = await browser.newContext({...options, serviceWorkers: 'block'});
                 const page = await context.newPage();
                 const errors = [];
+                const metrics = {profile: name, browser: browser.version(), renderer: 'software SwiftShader; not physical-device FPS'};
                 page.on('pageerror', e => errors.push(e.message));
                 // Exercise real local snapshots and real Three.js, without live third-party services.
                 await context.route('**/*', async route => {
@@ -58,8 +59,10 @@ jobs:
                   return route.abort();
                 });
                 try {
+                  const start = performance.now();
                   await page.goto(base, {waitUntil: 'domcontentloaded', timeout: 30000});
                   await page.locator('body.walking').waitFor({timeout: 180000});
+                  metrics.coldReadyMs = Math.round(performance.now() - start);
                   assert.equal(await page.locator('#start').isVisible(), false, 'Preloader must disappear automatically');
                   assert.match(await page.locator('#area').innerText(), /Большой Фонтан/, 'Real map required, not demo fallback');
                   assert.ok(await page.locator('#world').isVisible());
@@ -75,9 +78,30 @@ jobs:
                   assert.ok(await page.locator('#refreshGame').isVisible(), 'Manual update must remain available');
                   await page.locator('#closeSettings').click();
                   await page.locator('#settings').waitFor({state: 'hidden'});
+                  metrics.frames = await page.evaluate(() => new Promise(resolve => {
+                    const durations = []; let previous;
+                    const start = performance.now();
+                    function frame(now) {
+                      if (previous !== undefined) durations.push(now - previous);
+                      previous = now;
+                      if (performance.now() - start < 5000) return requestAnimationFrame(frame);
+                      const sorted = durations.slice().sort((a, b) => a - b);
+                      const slow = sorted.slice(-Math.max(1, Math.ceil(sorted.length * 0.01)));
+                      const avg = a => a.reduce((s, x) => s + x, 0) / a.length;
+                      resolve({sampleCount: sorted.length, meanFps: sorted.length ? 1000 / avg(sorted) : null, p95FrameMs: sorted[Math.max(0, Math.ceil(sorted.length * 0.95) - 1)] ?? null, onePercentLowFps: slow.length ? 1000 / avg(slow) : null});
+                    }
+                    requestAnimationFrame(frame);
+                  }));
+                  const reloadStart = performance.now();
+                  await page.reload({waitUntil: 'domcontentloaded', timeout: 30000});
+                  await page.locator('body.walking').waitFor({timeout: 180000});
+                  metrics.reloadReadyMs = Math.round(performance.now() - reloadStart);
+                  assert.match(await page.locator('#area').innerText(), /Большой Фонтан/);
                   assert.deepEqual(errors, [], 'Unexpected uncaught browser errors');
                   console.log(name + ': startup, real map, controls and settings OK');
                 } finally {
+                  fs.writeFileSync('smoke-' + name + '.json', JSON.stringify(metrics, null, 2));
+                  console.log(JSON.stringify(metrics));
                   await page.screenshot({path: 'smoke-' + name + '.png', timeout: 15000}).catch(() => {});
                   await context.close();
                 }
@@ -90,6 +114,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: browser-smoke-screenshots
-          path: smoke-*.png
+          name: browser-smoke-results
+          path: |
+            smoke-*.png
+            smoke-*.json
           if-no-files-found: ignore
