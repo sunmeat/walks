@@ -1,0 +1,48 @@
+// Regression test of the actual browser route planner against committed OSM snapshots.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const html=read('index.html'),coast=JSON.parse(read('data/coast.json')),south=JSON.parse(read('data/south.json')),tram=JSON.parse(read('data/tram-stops.json'));
+const coverage=[...coast.walks.coverage,south.walks.bbox];
+const covered=p=>coverage.some(b=>p.lat>=b[0]&&p.lat<=b[2]&&p.lon>=b[1]&&p.lon<=b[3]);
+const index=new Map();
+for(const e of [...coast.elements,...south.elements,...tram.elements]){
+  const k=e.type+':'+e.id,old=index.get(k);
+  if(!old||(e.geometry?.length||0)>=(old.geometry?.length||0))index.set(k,e);
+}
+const elements=[...index.values()],ways=elements.filter(e=>e.type==='way'&&e.geometry?.length>1);
+class V {
+  constructor(x,y){this.x=x;this.y=y}
+  clone(){return new V(this.x,this.y)}
+  sub(v){this.x-=v.x;this.y-=v.y;return this}
+  dot(v){return this.x*v.x+this.y*v.y}
+  lengthSq(){return this.dot(this)}
+  length(){return Math.sqrt(this.lengthSq())}
+  distanceToSquared(v){return (v.x-this.x)**2+(v.y-this.y)**2}
+  distanceTo(v){return Math.sqrt(this.distanceToSquared(v))}
+  addScaledVector(v,t){this.x+=v.x*t;this.y+=v.y*t;return this}
+}
+const toLocal=p=>new V((p.lon-30.74)*76000,(46.41-p.lat)*111000);
+const T={MathUtils:{clamp:(x,a,b)=>Math.max(a,Math.min(x,b))}};
+function section(a,b){const i=html.indexOf(a),j=html.indexOf(b,i);assert(i>=0&&j>i,'Missing planner '+a);return html.slice(i,j)}
+const helpers=section('function actorPath','function pathPosition')+section('function closestPathDistance','// Exact OSM topology');
+const runPlanner=new Function('elements','ways','covered','toLocal','T',helpers+section('function mappedTramRuns','const routeSignCache')+'return mappedTramRuns(elements,ways,covered)');
+const runs=runPlanner(elements,ways,covered,toLocal,T);
+assert.equal(new Set(runs.map(r=>r.relation)).size,4,'All four directional relations must have runs');
+const edges=new Set();
+const key=p=>p.x.toFixed(4)+','+p.y.toFixed(4);
+for(const e of ways.filter(e=>e.tags?.railway==='tram'))for(let i=1;i<e.geometry.length;i++){
+  const a=key(toLocal(e.geometry[i-1])),b=key(toLocal(e.geometry[i]));
+  edges.add(a+'|'+b);edges.add(b+'|'+a);
+}
+function validatePath(p){assert(p.total>50);for(let i=1;i<p.pts.length;i++)assert(edges.has(key(p.pts[i-1])+'|'+key(p.pts[i])),'Invented rail segment')}
+for(const r of runs){validatePath(r.path);assert(r.stops.length>0,'No mapped stops');assert(r.stops.every((x,i)=>x.at>0&&x.at<r.path.total&&(!i||x.at>r.stops[i-1].at)));console.log(r.ref,r.relation,Math.round(r.path.total)+'m',r.stops.length+' stops')}
+const historic=new Function('elements','ways','toLocal','T',helpers+section('function historicRoute19','function planRoute19')+'return historicRoute19(ways,elements)')(elements,ways,toLocal,T);
+assert(historic,'Historic 19 missing');validatePath(historic);
+const points=new Set(historic.pts.map(key));
+for(const id of [109274778,389572878,484763006]){const e=ways.find(e=>e.id===id&&e.tags?.railway==='tram');assert(e&&e.geometry.every(p=>points.has(key(toLocal(p)))),'Historic bridge missing: '+id)}
+console.log('19',Math.round(historic.total)+'m','three bridges confirmed');
+const moduleCode=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
+new (Object.getPrototypeOf(async function(){}).constructor)(moduleCode.replace(/^\s*import .*?;\s*$/gm,''));
+new Function(read('sw.js'));
+console.log('Route and syntax regression checks passed');
