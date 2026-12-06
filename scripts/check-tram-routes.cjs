@@ -15,6 +15,8 @@ class V {
   constructor(x,y){this.x=x;this.y=y}
   clone(){return new V(this.x,this.y)}
   sub(v){this.x-=v.x;this.y-=v.y;return this}
+  multiplyScalar(s){this.x*=s;this.y*=s;return this}
+  normalize(){return this.multiplyScalar(1/(this.length()||1))}
   dot(v){return this.x*v.x+this.y*v.y}
   lengthSq(){return this.dot(this)}
   length(){return Math.sqrt(this.lengthSq())}
@@ -48,6 +50,28 @@ assert.equal(nextStop([10,20,30,40],15,1,null),20,'Nearest forward stop');
 const points=new Set(historic.pts.map(key));
 for(const id of [109274778,389572878,484763006]){const e=ways.find(e=>e.id===id&&e.tags?.railway==='tram');assert(e&&e.geometry.every(p=>points.has(key(toLocal(p)))),'Historic bridge missing: '+id)}
 console.log('19',Math.round(historic.total)+'m','three bridges confirmed');
+const rounded=new Function('ways','toLocal','origin','scale','lonScale',section('function roundWayGeometry','function renderData')+'return roundWayGeometry(ways)')(ways,toLocal,{lat:46.41,lon:30.74},111000,76000);
+const roundedEdges=new Set();
+let changed=0;
+for(let i=0;i<ways.length;i++){
+  const a=ways[i],b=rounded[i];assert.equal(b.id,a.id);assert.deepEqual(b.geometry[0],a.geometry[0]);assert.deepEqual(b.geometry.at(-1),a.geometry.at(-1));
+  if(a.tags?.bridge&&a.tags.bridge!=='no')assert.deepEqual(b.geometry,a.geometry,'Bridge geometry must be preserved');
+  if(a!==b&&b.geometry.length>a.geometry.length)changed++;
+  if(b.tags?.railway==='tram')for(let j=1;j<b.geometry.length;j++){const A=key(toLocal(b.geometry[j-1])),B=key(toLocal(b.geometry[j]));roundedEdges.add(A+'|'+B);roundedEdges.add(B+'|'+A)}
+}
+assert(changed>0,'Expected rounded corners');
+const roundedRuns=runPlanner(elements,rounded,covered,toLocal,T);
+assert.equal(new Set(roundedRuns.map(r=>r.relation)).size,4);
+const rounded19=new Function('elements','ways','toLocal','T',helpers+section('function historicRoute19','function planRoute19')+'return historicRoute19(ways,elements)')(elements,rounded,toLocal,T);
+assert(rounded19,'Rounded geometry must retain historical route 19');
+for(const id of [109274778,389572878,484763006])assert(rounded19.railIds.includes(id),'Rounded route lost bridge');
+for(const p of [...roundedRuns.map(r=>r.path),rounded19])for(let i=1;i<p.pts.length;i++)assert(roundedEdges.has(key(p.pts[i-1])+'|'+key(p.pts[i])),'Vehicle path must use rendered rail geometry');
+const choose=new Function('T','valid',section('function safePlacement','let blockedWalkSeconds')+'return safePlacement')({Vector2:V},(x,y)=>x>=2&&Math.abs(y)<1);
+assert.equal(choose(new V(0,0),1),null);
+assert.equal(choose(new V(0,0),4).x,2);
+assert.equal(choose(new V(3,0),4).x,3);
+assert.notEqual(choose(new V(3,0),4,true).x,3);
+console.log('Rounded routes, bridge continuity and safe placement checks passed');
 const moduleCode=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
 new (Object.getPrototypeOf(async function(){}).constructor)(moduleCode.replace(/^\s*import .*?;\s*$/gm,''));
 new Function(read('sw.js'));
