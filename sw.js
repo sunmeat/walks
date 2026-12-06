@@ -1,8 +1,8 @@
-const CACHE='walks-v54', MAP_CACHE='walksMap-v1', ASSET_CACHE='walksAssets-v1';
+const CACHE='walks-v55', MAP_CACHE='walksMap-v1', ASSET_CACHE='walksAssets-v1';
 const ROOT=new URL('./',self.location.href);
 const core=['./','./index.html','./manifest.webmanifest','./icon-192.svg','./icon-512.svg'];
 const requiredMaps=['./data/odesa.json','./data/fontan.json'];
-const optionalMaps=['./data/coast.json','./data/south.json','./data/tram-stops.json','./data/liustdorf.json','./data/tairov.json'];
+const optionalMaps=['./data/coast.json','./data/south.json','./data/tram-stops.json','./data/liustdorf.json','./data/tairov.json','./data/trolley-gtfs.json'];
 const modules=['https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js','https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.core.js'];
 const absolute=x=>new URL(x,ROOT).href;
 const isMap=u=>u.origin===ROOT.origin&&u.pathname.startsWith(new URL('data/',ROOT).pathname)&&u.pathname.endsWith('.json')&&!u.search;
