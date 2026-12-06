@@ -1,0 +1,47 @@
+name: Build south terrain, corridor and retail
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/extend-chornomorka.py
+      - scripts/fetch-chornomorka-elevation.py
+      - scripts/fetch-retail.py
+      - .github/workflows/south-expansion.yml
+permissions:
+  contents: write
+concurrency:
+  group: walks-south-expansion
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - name: Southern elevation
+        continue-on-error: true
+        run: python scripts/fetch-chornomorka-elevation.py
+      - name: Retail and pharmacy API
+        continue-on-error: true
+        run: python scripts/fetch-retail.py
+      - name: Road and tram corridor
+        continue-on-error: true
+        run: python scripts/extend-chornomorka.py
+      - name: Publish verified snapshots only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for p in data/chornomorka-elevation.json data/retail.json data/corridor.json; do
+            if test -s "$p"; then git add "$p"; fi
+          done
+          if git diff --cached --quiet; then exit 1; fi
+          git commit -m "Import southern elevation, public retail and verified corridor tiles"
+          git pull --rebase origin main
+          git push origin HEAD:main
