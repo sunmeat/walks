@@ -1,4 +1,4 @@
-const CACHE='walks-v47', MAP_CACHE='walksMap-v1', ASSET_CACHE='walksAssets-v1';
+const CACHE='walks-v48', MAP_CACHE='walksMap-v1', ASSET_CACHE='walksAssets-v1';
 const ROOT=new URL('./',self.location.href);
 const core=['./','./index.html','./manifest.webmanifest','./icon-192.svg','./icon-512.svg'];
 const requiredMaps=['./data/odesa.json','./data/fontan.json'];
