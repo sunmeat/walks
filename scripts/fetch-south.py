@@ -43,9 +43,9 @@ def validate(data):
     if not graph:
         raise ValueError("No mapped tracks")
     start = min(graph, key=lambda p: distance(p, (46.3909156, 30.7456058)))
-    end = min(graph, key=lambda p: distance(p, (46.3726241, 30.7181811)))
-    if distance(start, (46.3909156, 30.7456058)) > 220**2 or distance(end, (46.3726241, 30.7181811)) > 550**2:
-        raise ValueError("Terminal coverage incomplete")
+    end = min(graph, key=lambda p: distance(p, (46.3719048, 30.728808)))
+    if distance(start, (46.3909156, 30.7456058)) > 220**2 or distance(end, (46.3719048, 30.728808)) > 160**2:
+        raise ValueError(f"Terminal coverage incomplete: nearest start {start}, end {end}; distances {distance(start, (46.3909156, 30.7456058))**.5:.1f}m, {distance(end, (46.3719048, 30.728808))**.5:.1f}m")
     seen = {start}
     queue = deque([start])
     while queue:
@@ -59,7 +59,7 @@ def validate(data):
         raise ValueError("Missing park geometry")
     if not any(e.get("tags", {}).get("highway") and any(p.get("lat", 90) < 46.38 for p in e.get("geometry", [])) for e in elements):
         raise ValueError("Missing south streets")
-    print(f"Validated {len(elements)} OSM objects, {len(graph)} mapped rail vertices; terminal vicinity connected")
+    print(f"Validated {len(elements)} OSM objects, {len(graph)} mapped rail vertices; terminal vicinity connected; start={start}, end={end}")
 
 def main():
     last = None
