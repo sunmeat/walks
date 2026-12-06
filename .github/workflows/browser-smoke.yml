@@ -70,6 +70,11 @@ jobs:
                   assert.match(await page.locator('#area').innerText(), /Большой Фонтан/, 'Real map required, not demo fallback');
                   assert.ok(await page.locator('#world').isVisible());
                   if (name === 'mobile') assert.ok(await page.locator('#pad').isVisible(), 'Touch controls required');
+                  assert.ok(await page.locator('#jump').isVisible(), 'Jump button must be available');
+                  await page.keyboard.press('Space');
+                  await page.waitForTimeout(1000);
+                  await page.locator('#jump').click();
+                  await page.waitForTimeout(1000);
                   await page.locator('#mapOpen').click();
                   await page.locator('#overview').waitFor({state: 'visible'});
                   await page.locator('#mapPlus').click();
