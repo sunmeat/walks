@@ -84,6 +84,7 @@ if(west){
  for(const ref of ['13','27']){
    const rr=runs.filter(r=>r.ref===ref);
    console.log('Liustdorfska route '+ref+': '+rr.length+' covered segments (0 = not available from OSM)');
+   if(ref==='27'){assert(rr.length>0,'Missing reconstructed corridor 27');assert(roundedRuns.some(r=>r.ref==='27'),'Rounded track lost corridor 27');for(const r of rr)console.log('27 corridor',Math.round(r.path.total)+'m',r.stops.length+' intermediate stop positions');}
  }
 }
 const moduleCode=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
