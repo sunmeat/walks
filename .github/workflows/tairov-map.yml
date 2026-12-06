@@ -1,0 +1,32 @@
+name: Build Tairov map
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/fetch-tairov.py
+      - .github/workflows/tairov-map.yml
+permissions:
+  contents: write
+concurrency:
+  group: walks-tairov-snapshot
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/fetch-tairov.py
+      - name: Publish validated snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tairov.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh verified Tairov OSM snapshot"
+          git pull --rebase origin main
+          git push origin HEAD:main
