@@ -1,4 +1,4 @@
-const CACHE='walks-v29';const ROOT=new URL('./',self.location.href);
+const CACHE='walks-v30';const ROOT=new URL('./',self.location.href);
 const core=['./','./index.html','./manifest.webmanifest','./icon-192.svg','./icon-512.svg','./data/odesa.json'];
 const modules=['https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js','https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.core.js'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(core.map(x=>new Request(new URL(x,ROOT),{cache:'reload'})));await Promise.allSettled(modules.map(x=>c.add(x)));await self.skipWaiting()})()));
