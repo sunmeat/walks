@@ -1,0 +1,32 @@
+name: Build Liustdorfska map
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/fetch-liustdorf.py
+      - .github/workflows/liustdorf-map.yml
+permissions:
+  contents: write
+concurrency:
+  group: walks-liustdorf-snapshot
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/fetch-liustdorf.py
+      - name: Publish validated snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/liustdorf.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh verified Liustdorfska OSM snapshot"
+          git pull --rebase origin main
+          git push origin HEAD:main
