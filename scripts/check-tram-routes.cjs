@@ -39,6 +39,12 @@ function validatePath(p){assert(p.total>50);for(let i=1;i<p.pts.length;i++)asser
 for(const r of runs){validatePath(r.path);assert(r.stops.length>0,'No mapped stops');assert(r.stops.every((x,i)=>x.at>0&&x.at<r.path.total&&(!i||x.at>r.stops[i-1].at)));console.log(r.ref,r.relation,Math.round(r.path.total)+'m',r.stops.length+' stops')}
 const historic=new Function('elements','ways','toLocal','T',helpers+section('function historicRoute19','function planRoute19')+'return historicRoute19(ways,elements)')(elements,ways,toLocal,T);
 assert(historic,'Historic 19 missing');validatePath(historic);
+assert(historic.railIds.length>0,'Route 19 needs reserved rail ways');
+for(const id of [109274778,389572878,484763006])assert(historic.railIds.includes(id),'Bridge not reserved for route 19');
+const nextStop=new Function(section('function nextTransitStop','function updateCityLife')+'return nextTransitStop')();
+assert.equal(nextStop([10,20,30,40],35,-1,null),30,'Nearest reverse stop');
+assert.equal(nextStop([10,20,30,40],35,-1,30),20,'Skip last reverse stop');
+assert.equal(nextStop([10,20,30,40],15,1,null),20,'Nearest forward stop');
 const points=new Set(historic.pts.map(key));
 for(const id of [109274778,389572878,484763006]){const e=ways.find(e=>e.id===id&&e.tags?.railway==='tram');assert(e&&e.geometry.every(p=>points.has(key(toLocal(p)))),'Historic bridge missing: '+id)}
 console.log('19',Math.round(historic.total)+'m','three bridges confirmed');
