@@ -24,7 +24,7 @@ body:has(#settings:not([hidden])) #pad,body:has(#places:not([hidden])) #pad{visi
 <body><canvas id="world"></canvas><div id="brand" class="glass"><h1>walks. <small>Одесса</small></h1><small id="area">Одесса · загрузка</small><div id="status" role="status">Подготовка прогулки…</div><div id="gameClock"></div><div id="stats"></div><small id="musicTitle" hidden></small></div><canvas id="map" width="250" height="250"></canvas>
 <div id="start" class="glass" role="status" aria-live="polite"><div class="walks-spinner" aria-hidden="true"></div><h2>Walks · Одесса</h2><p id="intro">Загружаем карту и ближайшие улицы…</p></div>
 <div id="pad"><button class="up" data-key="KeyW">↑</button><button class="left" data-key="KeyA">←</button><button class="down" data-key="KeyS">↓</button><button class="right" data-key="KeyD">→</button></div>
-<div id="controls"><button id="mapOpen" class="glass" aria-label="Открыть карту">⌖ Карта</button><button id="interact" hidden>Открыть · E</button><button id="menu" class="glass" aria-label="Настройки">⚙</button></div><div id="settings" hidden role="dialog" aria-modal="true" aria-label="Настройки"><section id="settingsPanel" class="glass"><div class="settingsHeader"><strong>Настройки прогулки</strong><button id="closeSettings" aria-label="Закрыть">×</button></div><p id="clockDetail"></p><div class="settingsOptions"><button id="reset">↺ На старт</button><button id="timeOfDay" aria-label="Время суток" title="Сменить время суток">☀ День</button><button id="season" aria-label="Время года" title="Сменить время года"></button><button id="light" aria-label="Погода" title="Сменить погоду">☀ Ясно</button><button id="seaWind" aria-label="Ветер над морем" title="Сменить силу ветра">Ветер: авто</button><button id="retry">Карта района</button><button id="southMap">411-я батарея · загрузить юг</button><button id="destinations" aria-label="Места для прогулки">⌖ Места</button><button id="switch" hidden>Реальная карта</button><button id="sound" aria-pressed="false">♫ Звук</button><button id="music" aria-pressed="true" title="Тихая музыка старой Одессы">♫ Музыка</button><button id="nextMusic" aria-label="Следующая композиция" title="Следующая композиция">⏭</button><button id="quality">HD</button><button id="refreshGame" title="Загрузить свежую версию">⟳ Обновить</button><span id="hint">WASD · мышь · Esc</span><button id="clockSpeed">Время ×1</button><button id="install">Установить на Android</button><div id="installNote" hidden></div></div><div id="creditsSlot"></div></section></div><div id="places" class="glass" hidden role="dialog" aria-label="Места для прогулки"><div class="places-head"><strong>Куда отправимся?</strong><button id="closePlaces" aria-label="Закрыть">×</button></div><p id="placesInfo"></p><div id="placesList"></div></div><div id="overview" hidden role="dialog" aria-modal="true" aria-label="Карта Одессы"><div id="overviewHeader"><strong>Одесса · карта прогулки</strong><div><button id="mapMinus">−</button><button id="mapPlus">+</button><button id="mapCenter">⌖ Я</button><button id="mapClose">×</button></div></div><canvas id="overviewCanvas"></canvas><div id="overviewLegend">Белые улицы · фиолетовые рельсы · голубой №17 · зелёный №18 · оранжевый №19 · фиолетовые точки — школы · красные — медицина · синие — полиция · зелёные — магазины/парки. Перетаскивайте карту и меняйте масштаб.</div></div><div id="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · <a href="https://polyhaven.com/license" target="_blank" rel="noopener">Poly Haven CC0</a> · <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> · улицы реконструированы · небо: фото Poly Haven · прибой: <a href="https://commons.wikimedia.org/wiki/File:Sea_waves.wav" target="_blank" rel="noopener">Sea waves — Ganesh Mohan T</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, оригинал, громкость меняется в игре</div>
+<div id="controls"><button id="mapOpen" class="glass" aria-label="Открыть карту">⌖ Карта</button><button id="interact" hidden>Открыть · E</button><button id="menu" class="glass" aria-label="Настройки">⚙</button></div><div id="settings" hidden role="dialog" aria-modal="true" aria-label="Настройки"><section id="settingsPanel" class="glass"><div class="settingsHeader"><strong>Настройки прогулки</strong><button id="closeSettings" aria-label="Закрыть">×</button></div><p id="clockDetail"></p><div class="settingsOptions"><button id="reset">↺ На старт</button><button id="timeOfDay" aria-label="Время суток" title="Сменить время суток">☀ День</button><button id="season" aria-label="Время года" title="Сменить время года"></button><button id="light" aria-label="Погода" title="Сменить погоду">☀ Ясно</button><button id="seaWind" aria-label="Ветер над морем" title="Сменить силу ветра">Ветер: авто</button><button id="retry">Карта района</button><button id="southMap">411-я батарея · загрузить юг</button><button id="destinations" aria-label="Места для прогулки">⌖ Места</button><button id="switch" hidden>Реальная карта</button><button id="sound" aria-pressed="false">♫ Звук</button><button id="music" aria-pressed="true" title="Тихая музыка старой Одессы">♫ Музыка</button><button id="nextMusic">⏭ Следующий трек</button><button id="dislikeMusic" title="Исключить текущую запись на этом устройстве">👎 Не нравится</button><button id="resetMusicLikes" title="Вернуть исключённые записи">↺ Вернуть треки</button><button id="quality">HD</button><button id="refreshGame" title="Загрузить свежую версию">⟳ Обновить</button><span id="hint">WASD · мышь · Esc</span><button id="clockSpeed">Время ×1</button><button id="install">Установить на Android</button><div id="installNote" hidden></div></div><div id="creditsSlot"></div></section></div><div id="places" class="glass" hidden role="dialog" aria-label="Места для прогулки"><div class="places-head"><strong>Куда отправимся?</strong><button id="closePlaces" aria-label="Закрыть">×</button></div><p id="placesInfo"></p><div id="placesList"></div></div><div id="overview" hidden role="dialog" aria-modal="true" aria-label="Карта Одессы"><div id="overviewHeader"><strong>Одесса · карта прогулки</strong><div><button id="mapMinus">−</button><button id="mapPlus">+</button><button id="mapCenter">⌖ Я</button><button id="mapClose">×</button></div></div><canvas id="overviewCanvas"></canvas><div id="overviewLegend">Белые улицы · фиолетовые рельсы · голубой №17 · зелёный №18 · оранжевый №19 · фиолетовые точки — школы · красные — медицина · синие — полиция · зелёные — магазины/парки. Перетаскивайте карту и меняйте масштаб.</div></div><div id="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · <a href="https://polyhaven.com/license" target="_blank" rel="noopener">Poly Haven CC0</a> · <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> · улицы реконструированы · небо: фото Poly Haven · прибой: <a href="https://commons.wikimedia.org/wiki/File:Sea_waves.wav" target="_blank" rel="noopener">Sea waves — Ganesh Mohan T</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, оригинал, громкость меняется в игре</div>
 <script type="module">
 import * as T from 'three';
 const $=id=>document.getElementById(id), canvas=$('world'), status=$('status'), start=$('start');
@@ -1032,124 +1032,58 @@ audioClips.set(key,buf);return buf}
 function seamlessBuffer(input,overlapSeconds){const n=input.length,sr=input.sampleRate,k=Math.min(Math.floor(sr*overlapSeconds),Math.floor(n/4)),length=n-k;if(k<2)return input;const b=ac.createBuffer(input.numberOfChannels,length,sr);for(let ch=0;ch<input.numberOfChannels;ch++){const data=input.getChannelData(ch),out=b.getChannelData(ch);out.set(data.subarray(0,length));for(let i=0;i<k;i++){const u=i/(k-1),a=Math.cos(u*Math.PI/2),z=Math.sin(u*Math.PI/2);out[i]=data[length+i]*a+data[i]*z}}return b}
 function loopNoise(seconds,type){const overlap=.65,b=noiseBuffer(seconds+overlap,(t,w,l)=>type==='rain'?w*.45+l*.24:type==='leaf'?w*.52:type==='surf'?w*.38+l*1.8:l*2.2+w*.025);const s=ac.createBufferSource();s.buffer=seamlessBuffer(b,overlap);s.loop=true;return s}
 
-// Original instrumental miniatures, generated from musical rules; no third-party melodies or recordings.
-const musicPlaces=['Весенний дворик','Баштанная','Вечер на Фонтане','У Чайки','Старый трамвай','Море за окном','Китобойный переулок','Одесские фонари','Ванный переулок','Прогулка домой'];
-const musicStyles=[
- {name:'Ретро-вальс',meter:3,tempo:108,minor:false,pattern:[0,1,2],progression:[0,4,5,3,0,1,4,0]},
- {name:'Морское танго',meter:4,tempo:104,minor:true,pattern:[0,1.5,2,3.5],progression:[0,3,4,0,5,3,4,0]},
- {name:'Дворовый свинг',meter:4,tempo:116,minor:false,pattern:[0,1.67,2,3.67],progression:[0,5,1,4,2,5,1,4]},
- {name:'Аккордеон у моря',meter:4,tempo:86,minor:true,pattern:[0,1,2.5,3.5],progression:[0,5,2,6,3,0,4,0]},
- {name:'Вечерний романс',meter:3,tempo:88,minor:true,pattern:[0,1,2],progression:[0,3,6,2,5,1,4,0]}
-];
-const musicCatalog=Array.from({length:50},(_,id)=>({id,title:musicPlaces[id%10]+' · '+musicStyles[Math.floor(id/10)].name}));
-function composeMiniature(id){
- const style=musicStyles[Math.floor(id/10)],index=id%10;
- let state=(Math.imul(id+17,2654435761)>>>0);const R=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
- const scale=style.minor?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11],root=60+[0,2,-3,5,-2,3,-5,1,4,-1][index],beat=60/(style.tempo+(index%5-2)*3),meter=style.meter,events=[];
- const note=d=>root+scale[((d%7)+7)%7]+12*Math.floor(d/7);
- const add=(at,dur,midi,kind,vel)=>events.push({at:at*beat,dur:dur*beat,midi,kind,vel});
- const motif=Array.from({length:8},()=>Math.floor(R()*7)-2);
- let prev=motif[0];
- for(let bar=0;bar<32;bar++){
-  const phrase=Math.floor(bar/8),slot=bar%8,degree=bar===31?0:bar===30?4:style.progression[(slot+(phrase===2?2:0))%8];
-  const dominant=style.minor&&degree===4;
-  const chord=[note(degree),note(degree+2)+(dominant?1:0),note(degree+4)];
-  const base=bar*meter, intensity=phrase===2?.87:1;
-  let bass=chord[0]-24;while(bass<40)bass+=12;while(bass>52)bass-=12;
-  add(base,.76,bass,'bass',.83*intensity);
-  if(meter===4)add(base+2,.72,bass+7,'bass',.6*intensity);
-  for(const t of (meter===3?[1,2]:style===musicStyles[1]?[1,1.75,3]:[1,3])){
-   for(let j=0;j<3;j++)add(base+t+j*.014,.28+(style.tempo<100?.20:0),chord[j]-12,'chord',(.43-j*.035)*intensity);
-  }
-  const rhythm=bar===31?[0]:style.pattern;
-  for(let j=0;j<rhythm.length;j++){
-   const t=rhythm[j],gap=(rhythm[j+1]??meter)-t;
-   let target=bar===31?0:motif[(slot*2+j)%8]+(phrase===2?3:0)+(phrase===1&&j===1?1:0);
-   if(bar===30)target=degree+2;
-   if(j===0||j===rhythm.length-1){
-    const tones=[degree-7,degree-5,degree-3,degree,degree+2,degree+4,degree+7].filter(d=>d>=-4&&d<=9);
-    target=tones.reduce((a,b)=>Math.abs(a-target)<Math.abs(b-target)?a:b,tones[0]);
-   }else if(Math.abs(target-prev)>4)target=prev+Math.sign(target-prev)*2;
-   if(j>0&&R()<.10&&phrase!==3)continue;
-   prev=target;let midi=note(target)+(dominant&&((target%7+7)%7===6)?1:0);
-   while(midi<58)midi+=12;while(midi>79)midi-=12;
-   const duration=bar===31?meter-.14:Math.max(.16,gap*(j===0?.85:.76));
-   add(base+t,duration,midi,'reed',(.71+.18*R())*intensity);
-  }
- }
- events.sort((a,b)=>a.at-b.at);
- return {id,title:musicCatalog[id].title,events,duration:32*meter*beat+.65};
-}
-
+// Real digitised 78-rpm recordings. No audio binaries are committed.
+const musicCatalog=[{"id":"78F 0689A","title":"Gladiatorernas avsked","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b5/Gladiatorernas_avsked_-_SMV_-_78F_0689A.wav/Gladiatorernas_avsked_-_SMV_-_78F_0689A.wav.mp3","source":"https://commons.wikimedia.org/wiki/File:Gladiatorernas_avsked_-_SMV_-_78F_0689A.wav","license":"CC0-1.0","credit":"Swedish Performing Arts Agency / Svenskt visarkiv"},{"id":"78F 0850B","title":"Messommersvalsen","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0f/Messommersvalsen_-_SMV_-_78F_0850B.wav/Messommersvalsen_-_SMV_-_78F_0850B.wav.mp3","source":"https://commons.wikimedia.org/wiki/File:Messommersvalsen_-_SMV_-_78F_0850B.wav","license":"CC0-1.0","credit":"Swedish Performing Arts Agency / Svenskt visarkiv"},{"id":"78F 0561B","title":"Källan","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/2/21/K%C3%A4llan_-_SMV_-_78F_0561B.wav/K%C3%A4llan_-_SMV_-_78F_0561B.wav.mp3","source":"https://commons.wikimedia.org/wiki/File:K%C3%A4llan_-_SMV_-_78F_0561B.wav","license":"CC0-1.0","credit":"Swedish Performing Arts Agency / Svenskt visarkiv"},{"id":"78F 0850A","title":"Hjärterö-valsen","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/6/61/Hj%C3%A4rter%C3%B6-valsen_-_SMV_-_78F_0850A.wav/Hj%C3%A4rter%C3%B6-valsen_-_SMV_-_78F_0850A.wav.mp3","source":"https://commons.wikimedia.org/wiki/File:Hj%C3%A4rter%C3%B6-valsen_-_SMV_-_78F_0850A.wav","license":"CC0-1.0","credit":"Swedish Performing Arts Agency / Svenskt visarkiv"},{"id":"78F 0719B","title":"I alla fulla fall","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ce/I_alla_fulla_fall_-_SMV_-_78F_0719B.wav/I_alla_fulla_fall_-_SMV_-_78F_0719B.wav.mp3","source":"https://commons.wikimedia.org/wiki/File:I_alla_fulla_fall_-_SMV_-_78F_0719B.wav","license":"CC0-1.0","credit":"Swedish Performing Arts Agency / Svenskt visarkiv"},{"id":"78F 0213A","title":"Oschi danji (rysk bostonvals)","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/f/ff/Oschi_danji_(rysk_bostonvals)_-_SMV_-_78F_0213A.wav/Oschi_danji_(rysk_bostonvals)_-_SMV_-_78F_0213A.wav.mp3","source":"https://commons.wikimedia.org/wiki/File:Oschi_danji_(rysk_bostonvals)_-_SMV_-_78F_0213A.wav","license":"CC0-1.0","credit":"Swedish Performing Arts Agency / Svenskt visarkiv"},{"id":"78F 1589A","title":"Hästhandlar-Pelle","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/5/56/H%C3%A4sthandlar-Pelle_-_SMV_-_78F_1589A.wav/H%C3%A4sthandlar-Pelle_-_SMV_-_78F_1589A.wav.mp3","source":"https://commons.wikimedia.org/wiki/File:H%C3%A4sthandlar-Pelle_-_SMV_-_78F_1589A.wav","license":"CC0-1.0","credit":"Swedish Performing Arts Agency / Svenskt visarkiv"},{"id":"78F 0829B","title":"A-Hupfata","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/5/54/A-Hupfata_-_SMV_-_78F_0829B.wav/A-Hupfata_-_SMV_-_78F_0829B.wav.mp3","source":"https://commons.wikimedia.org/wiki/File:A-Hupfata_-_SMV_-_78F_0829B.wav","license":"CC0-1.0","credit":"Swedish Performing Arts Agency / Svenskt visarkiv"},{"id":"78F 0724B","title":"Frankes polka","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e5/Frankes_polka_-_SMV_-_78F_0724B.wav/Frankes_polka_-_SMV_-_78F_0724B.wav.mp3","source":"https://commons.wikimedia.org/wiki/File:Frankes_polka_-_SMV_-_78F_0724B.wav","license":"CC0-1.0","credit":"Swedish Performing Arts Agency / Svenskt visarkiv"},{"id":"78F 1589B","title":"En sjöman älskar hafvets våg","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bd/En_sj%C3%B6man_%C3%A4lskar_hafvets_v%C3%A5g_-_SMV_-_78F_1589B.wav/En_sj%C3%B6man_%C3%A4lskar_hafvets_v%C3%A5g_-_SMV_-_78F_1589B.wav.mp3","source":"https://commons.wikimedia.org/wiki/File:En_sj%C3%B6man_%C3%A4lskar_hafvets_v%C3%A5g_-_SMV_-_78F_1589B.wav","license":"CC0-1.0","credit":"Swedish Performing Arts Agency / Svenskt visarkiv"},{"id":"78F 0825B","title":"Dans på landsvägen","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/7/72/Dans_p%C3%A5_landsv%C3%A4gen_-_SMV_-_78F_0825B.wav/Dans_p%C3%A5_landsv%C3%A4gen_-_SMV_-_78F_0825B.wav.mp3","source":"https://commons.wikimedia.org/wiki/File:Dans_p%C3%A5_landsv%C3%A4gen_-_SMV_-_78F_0825B.wav","license":"CC0-1.0","credit":"Swedish Performing Arts Agency / Svenskt visarkiv"},{"id":"MM78 1702","title":"Duett ur operetten Lilla mamma","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e6/Duett_ur_operetten_Lilla_mamma_-_SMV_-_MM78_1702.wav/Duett_ur_operetten_Lilla_mamma_-_SMV_-_MM78_1702.wav.mp3","source":"https://commons.wikimedia.org/wiki/File:Duett_ur_operetten_Lilla_mamma_-_SMV_-_MM78_1702.wav","license":"CC0-1.0","credit":"Swedish Performing Arts Agency / Svenskt visarkiv"},{"id":"78F 0826B","title":"Eskilstuna-hambo","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4e/Eskilstuna-hambo_-_SMV_-_78F_0826B.wav/Eskilstuna-hambo_-_SMV_-_78F_0826B.wav.mp3","source":"https://commons.wikimedia.org/wiki/File:Eskilstuna-hambo_-_SMV_-_78F_0826B.wav","license":"CC0-1.0","credit":"Swedish Performing Arts Agency / Svenskt visarkiv"},{"id":"78F 0831A","title":"Wäddövals","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/8/85/W%C3%A4dd%C3%B6vals_-_SMV_-_78F_0831A.wav/W%C3%A4dd%C3%B6vals_-_SMV_-_78F_0831A.wav.mp3","source":"https://commons.wikimedia.org/wiki/File:W%C3%A4dd%C3%B6vals_-_SMV_-_78F_0831A.wav","license":"CC0-1.0","credit":"Swedish Performing Arts Agency / Svenskt visarkiv"},{"id":"78F 0657B","title":"Västgöta-polska","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/a/af/V%C3%A4stg%C3%B6ta-polska_-_SMV_-_78F_0657B.wav/V%C3%A4stg%C3%B6ta-polska_-_SMV_-_78F_0657B.wav.mp3","source":"https://commons.wikimedia.org/wiki/File:V%C3%A4stg%C3%B6ta-polska_-_SMV_-_78F_0657B.wav","license":"CC0-1.0","credit":"Swedish Performing Arts Agency / Svenskt visarkiv"},{"id":"78F 0105B","title":"Mockfjärdspolska","url":"https://upload.wikimedia.org/wikipedia/commons/transcoded/7/78/Mockfj%C3%A4rdspolska_-_SMV_-_78F_0105B.wav/Mockfj%C3%A4rdspolska_-_SMV_-_78F_0105B.wav.mp3","source":"https://commons.wikimedia.org/wiki/File:Mockfj%C3%A4rdspolska_-_SMV_-_78F_0105B.wav","license":"CC0-1.0","credit":"Swedish Performing Arts Agency / Svenskt visarkiv"}];
+const AUDIO_CACHE='walksAudio-v1'; // independent of the walks-* game cache
+const musicPrefsKey='walks-recorded-music-v1';
+let musicPrefs={blocked:[],queue:[],last:null};try{const p=JSON.parse(localStorage.getItem(musicPrefsKey)||'null');if(p){musicPrefs={blocked:Array.isArray(p.blocked)?p.blocked:[],queue:Array.isArray(p.queue)?p.queue:[],last:p.last??null}}}catch{}
+function saveMusicPrefs(){try{localStorage.setItem(musicPrefsKey,JSON.stringify(musicPrefs))}catch{}}
 let musicOn=true;try{musicOn=localStorage.getItem('walks-music-v1')!=='off'}catch{}
-let musicMaster=null,musicReed=null,musicTrack=null,musicChannel=null,musicOrder=[],musicPrevious=-1,musicCursor=0,musicStartAt=0,musicPausedAt=null,musicNextTick=0;
+let musicMaster=null,musicTrack=null,musicSource=null,musicLoading=false,musicGeneration=0,musicRetryAt=0,musicNextTick=0;
+async function cachedRecording(url,signal){
+ let c;try{if('caches'in window)c=await caches.open(AUDIO_CACHE);const hit=await c?.match(url);if(hit)return hit}catch{}
+ const r=await fetch(url,{mode:'cors',signal});if(!r.ok||r.status!==200)throw Error('audio HTTP '+r.status);
+ if(c)try{await c.put(url,r.clone())}catch{}return r;
+}
 function musicLabel(){
- $('music').setAttribute('aria-pressed',String(musicOn));
- $('music').textContent=musicOn?'♫ Музыка':'♫ Музыка выкл.';
- $('nextMusic').disabled=!musicOn;
- $('musicTitle').hidden=!musicOn||!musicTrack;
- if(musicTrack)$('musicTitle').textContent='♫ '+musicTrack.title;
+ $('music').setAttribute('aria-pressed',String(musicOn));$('music').textContent=musicOn?'♫ Музыка':'♫ Музыка выкл.';
+ $('nextMusic').disabled=!musicOn;$('dislikeMusic').disabled=!musicOn||!musicTrack;$('resetMusicLikes').disabled=!musicPrefs.blocked.length;
+ $('musicTitle').hidden=!musicOn;
+ $('musicTitle').textContent=musicTrack?'♫ '+musicTrack.title:musicLoading?'♫ Загружаем запись…':musicCatalog.every(t=>musicPrefs.blocked.includes(t.id))?'Все записи исключены': '♫ Архивные записи';
 }
-function setupMusic(){
- if(musicMaster)return;
- musicMaster=ac.createGain();musicMaster.gain.value=0;
- const soft=ac.createBiquadFilter();soft.type='lowpass';soft.frequency.value=2800;
- musicMaster.connect(soft).connect(ac.destination);
- musicReed=ac.createPeriodicWave(new Float32Array(9),Float32Array.from([0,1,.48,.24,.14,.10,.07,.04,.025]));
-}
-async function resumeMusic(){
- if(!musicOn)return;
- try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;ac??=new Audio();await ac.resume();setupMusic()}catch(e){console.warn('Walks music unavailable',e)}
-}
+function setupMusic(){if(musicMaster)return;musicMaster=ac.createGain();musicMaster.gain.value=0;const soft=ac.createBiquadFilter();soft.type='lowpass';soft.frequency.value=4300;musicMaster.connect(soft).connect(ac.destination)}
+async function resumeMusic(){if(!musicOn)return;try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;ac??=new Audio();await ac.resume();setupMusic()}catch(e){console.warn('Walks music unavailable',e)}}
 function nextMusicId(){
- if(!musicOrder.length){musicOrder=musicCatalog.map(t=>t.id);for(let i=musicOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[musicOrder[i],musicOrder[j]]=[musicOrder[j],musicOrder[i]]}
- if(musicOrder.at(-1)===musicPrevious)[musicOrder[0],musicOrder[musicOrder.length-1]]=[musicOrder.at(-1),musicOrder[0]]}
- return musicPrevious=musicOrder.pop();
+ const ids=musicCatalog.filter(t=>!musicPrefs.blocked.includes(t.id)).map(t=>t.id);
+ musicPrefs.queue=[...new Set(musicPrefs.queue)].filter(id=>ids.includes(id));
+ if(!musicPrefs.queue.length){musicPrefs.queue=ids.slice();for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[musicPrefs.queue[i],musicPrefs.queue[j]]=[musicPrefs.queue[j],musicPrefs.queue[i]]}if(ids.length>1&&musicPrefs.queue.at(-1)===musicPrefs.last)[musicPrefs.queue[0],musicPrefs.queue[ids.length-1]]=[musicPrefs.queue[ids.length-1],musicPrefs.queue[0]]}
+ const id=musicPrefs.queue.pop();if(id)musicPrefs.last=id;saveMusicPrefs();return id;
 }
-function retireMusicChannel(at=ac?.currentTime??0){
- const old=musicChannel;if(!old)return;musicChannel=null;
- old.gain.cancelScheduledValues(at);old.gain.setTargetAtTime(0,at,.18);
- setTimeout(()=>{try{old.disconnect()}catch{}},1800);
-}
-function startMusicTrack(at){
- retireMusicChannel(at);musicTrack=composeMiniature(nextMusicId());
- musicCursor=0;musicStartAt=at+.035;musicPausedAt=null;
- musicChannel=ac.createGain();musicChannel.gain.setValueAtTime(0,at);musicChannel.gain.linearRampToValueAtTime(1,at+.55);musicChannel.connect(musicMaster);musicLabel();
-}
-function scheduleMusicNote(event,at,channel){
- const {kind,midi,dur,vel}=event,freq=440*Math.pow(2,(midi-69)/12),reed=kind==='reed';
- const envelope=ac.createGain(),filter=ac.createBiquadFilter();
- filter.type='lowpass';filter.frequency.value=reed?2000:kind==='bass'?490:1450;
- const length=Math.max(.12,dur),attack=reed?.045:.012,release=reed?.14:.095,peak=vel*(reed?.20:kind==='bass'?.16:.08);
- envelope.gain.setValueAtTime(.0001,at);envelope.gain.linearRampToValueAtTime(peak,at+attack);
- envelope.gain.exponentialRampToValueAtTime(Math.max(.0001,peak*(reed?.76:.20)),at+Math.max(attack+.008,length*.72));
- envelope.gain.exponentialRampToValueAtTime(.0001,at+length+release);
- filter.connect(envelope).connect(channel);
- for(const cents of (reed?[-5,5]:[0])){
-  const osc=ac.createOscillator();if(reed)osc.setPeriodicWave(musicReed);else osc.type=kind==='bass'?'triangle':'sine';
-  osc.frequency.value=freq;osc.detune.value=cents;
-  osc.connect(filter);osc.start(at);osc.stop(at+length+release+.015);
-  if(cents===(reed?5:0))osc.onended=()=>{filter.disconnect();envelope.disconnect()};
+function stopMusic(){musicGeneration++;musicLoading=false;const old=musicSource;musicSource=null;musicTrack=null;if(old){old.onended=null;try{old.stop()}catch{}old.disconnect()}musicLabel()}
+async function startMusicTrack(){
+ stopMusic();if(!musicOn||!musicMaster)return;
+ const gen=musicGeneration;musicLoading=true;musicLabel();const tried=new Set();
+ while(gen===musicGeneration&&musicOn){
+  const id=nextMusicId(),track=musicCatalog.find(t=>t.id===id);if(!track||tried.has(id))break;tried.add(id);
+  try{
+   const r=await cachedRecording(track.url,AbortSignal.timeout(15000));
+   const buffer=await ac.decodeAudioData(await r.arrayBuffer());if(gen!==musicGeneration||!musicOn)return;
+   const src=ac.createBufferSource();src.buffer=buffer;src.connect(musicMaster);musicSource=src;musicTrack=track;musicLoading=false;
+   src.onended=()=>{if(musicSource===src){src.disconnect();musicSource=null;musicTrack=null;musicLabel()}};src.start();musicLabel();return;
+  }catch(e){if(gen!==musicGeneration)return;console.warn('Recording unavailable',track.id,e)}
  }
+ if(gen===musicGeneration){musicLoading=false;musicRetryAt=performance.now()+30000;musicLabel()}
 }
 function updateMusic(now){
  if(!musicMaster||!ac||ac.state!=='running'||now<musicNextTick)return;
- musicNextTick=now+90;const t=ac.currentTime,playing=musicOn&&active&&ready&&!document.hidden&&!modalOpen();
- // Natural ambience has its own bus; the music remains intentionally quiet.
- musicMaster.gain.setTargetAtTime(playing?.125:0,t,.16);
- if(!playing){if(musicTrack&&musicPausedAt===null)musicPausedAt=t;return}
- if(musicPausedAt!==null){musicStartAt+=t-musicPausedAt;musicPausedAt=null}
- if(!musicTrack||t>=musicStartAt+musicTrack.duration-.25)startMusicTrack(t);
- if(!musicTrack)return;
- const horizon=t+.32;
- while(musicCursor<musicTrack.events.length){
-  const e=musicTrack.events[musicCursor],at=musicStartAt+e.at;
-  if(at>horizon)break;musicCursor++;
-  if(at>=t-.10)scheduleMusicNote(e,Math.max(at,t+.008),musicChannel);
- }
+ musicNextTick=now+100;const playing=musicOn&&active&&ready&&!document.hidden;
+ musicMaster.gain.setTargetAtTime(playing?.13:0,ac.currentTime,.16);
+ if(playing&&!musicSource&&!musicLoading&&now>=musicRetryAt&&musicCatalog.some(t=>!musicPrefs.blocked.includes(t.id)))void startMusicTrack();
 }
-$('music').onclick=async()=>{musicOn=!musicOn;try{localStorage.setItem('walks-music-v1',musicOn?'on':'off')}catch{}musicLabel();if(musicOn)await resumeMusic();else if(musicMaster){musicMaster.gain.setTargetAtTime(0,ac.currentTime,.10);if(!soundOn)await ac.suspend().catch(()=>{})}};
-$('nextMusic').onclick=async()=>{if(!musicOn)return;await resumeMusic();if(musicMaster&&ac.state==='running')startMusicTrack(ac.currentTime)};
+$('music').onclick=async()=>{musicOn=!musicOn;try{localStorage.setItem('walks-music-v1',musicOn?'on':'off')}catch{}if(musicOn){musicRetryAt=0;await resumeMusic()}else{stopMusic();if(musicMaster)musicMaster.gain.setTargetAtTime(0,ac.currentTime,.10);if(!soundOn&&ac)await ac.suspend().catch(()=>{})}musicLabel()};
+$('nextMusic').onclick=async()=>{if(!musicOn)return;musicRetryAt=0;await resumeMusic();if(musicMaster)void startMusicTrack()};
+$('dislikeMusic').onclick=()=>{if(!musicTrack)return;musicPrefs.blocked=[...new Set([...musicPrefs.blocked,musicTrack.id])];musicPrefs.queue=musicPrefs.queue.filter(id=>!musicPrefs.blocked.includes(id));saveMusicPrefs();musicRetryAt=0;void startMusicTrack()};
+$('resetMusicLikes').onclick=()=>{musicPrefs.blocked=[];musicPrefs.queue=[];saveMusicPrefs();musicRetryAt=0;musicLabel()};
 musicLabel();
 
 function setupAudio(){if(audioBus)return;audioBus=ac.createGain();audioBus.gain.value=0;const limiter=ac.createDynamicsCompressor();limiter.threshold.value=-18;limiter.ratio.value=4;audioBus.connect(limiter).connect(ac.destination);
@@ -1164,7 +1098,7 @@ function underfoot(){const p=new T.Vector2(camera.position.x,camera.position.z);
 function stepSound(m){if(!soundOn||!audioBus||ac.state!=='running')return;const now=ac.currentTime,pace=walkSpeed,interval=pace>8?.27:pace>4?.34:.46;if(m-lastStep<.62||now-lastStepAt<interval)return;lastStep=m;lastStepAt=now;playClip(underfoot(),.23)}
 function setAudioListener(now){const l=ac.listener,forward=new T.Vector3();camera.getWorldDirection(forward);const p=camera.position;if(l.positionX){l.positionX.setTargetAtTime(p.x,now,.045);l.positionY.setTargetAtTime(p.y,now,.045);l.positionZ.setTargetAtTime(p.z,now,.045);l.forwardX.setTargetAtTime(forward.x,now,.045);l.forwardY.setTargetAtTime(forward.y,now,.045);l.forwardZ.setTargetAtTime(forward.z,now,.045);l.upX.setTargetAtTime(0,now,.045);l.upY.setTargetAtTime(1,now,.045);l.upZ.setTargetAtTime(0,now,.045)}else{l.setPosition(p.x,p.y,p.z);l.setOrientation(forward.x,forward.y,forward.z,0,1,0)}}
 function chooseSoundSite(kind,radius){const p=new T.Vector2(camera.position.x,camera.position.z),rr=radius*radius,list=[...mapNearby(soundGrid,p.x,p.y,radius)].filter(s=>s.kind===kind&&s.p.distanceToSquared(p)<rr&&s.p.distanceToSquared(p)>9);return list.length?list[Math.floor(Math.random()*list.length)]:null}
-async function prepareRecordedSurf(){if(recordedSurfState)return;recordedSurfState=1;try{const response=await fetch('https://upload.wikimedia.org/wikipedia/commons/8/84/Sea_waves.wav',{signal:AbortSignal.timeout(12000)});if(!response.ok)throw Error('surf HTTP '+response.status);const buffer=await ac.decodeAudioData(await response.arrayBuffer());const src=ac.createBufferSource(),gain=ac.createGain();src.buffer=seamlessBuffer(buffer,1.5);src.loop=true;gain.gain.value=0;src.connect(gain).connect(audioBus);src.start();recordedSurf={gain,src};recordedSurfState=2}catch{recordedSurfState=3}}
+async function prepareRecordedSurf(){if(recordedSurfState)return;recordedSurfState=1;try{const response=await cachedRecording('https://upload.wikimedia.org/wikipedia/commons/8/84/Sea_waves.wav',AbortSignal.timeout(12000));if(!response.ok)throw Error('surf HTTP '+response.status);const buffer=await ac.decodeAudioData(await response.arrayBuffer());const src=ac.createBufferSource(),gain=ac.createGain();src.buffer=seamlessBuffer(buffer,1.5);src.loop=true;gain.gain.value=0;src.connect(gain).connect(audioBus);src.start();recordedSurf={gain,src};recordedSurfState=2}catch{recordedSurfState=3}}
 function updateSoundscape(now){if(!audioBus||!soundOn||ac.state!=='running'||now-lastAudioTick<100)return;lastAudioTick=now;const t=ac.currentTime,walking=active&&ready&&!document.hidden&&!modalOpen();audioBus.gain.setTargetAtTime(walking?.55:0,t,.14);if(!walking){nextBird=nextDog=nextCricket=0;return}setAudioListener(t);const shore=coastAt(camera.position.z);const coastDistance=shore===null?Infinity:Math.abs(shore-camera.position.x),nearSea=1-T.MathUtils.smoothstep(coastDistance,2,220),wave=.55+.28*Math.sin(t*.72)+.17*Math.sin(t*1.17+1.3);if(nearSea>.05&&!recordedSurfState)void prepareRecordedSurf();const surfLevel=nearSea*(.12+(.24+.38*seaWind.value)*wave);surfGain.gain.setTargetAtTime(surfLevel*(recordedSurf?.gain?.gain? .55:1),t,.22);if(recordedSurf)recordedSurf.gain.gain.setTargetAtTime(surfLevel*.8,t,.22);surfFilter.frequency.setTargetAtTime(520+wave*2100,t,.3);if(coastDistance<95&&t>=coastalSoundAt){coastalSoundAt=t+4+Math.random()*5;if(env.night<.7&&Math.random()<.85)playClip('gull',.49,{p:new T.Vector2(shore+7,camera.position.z+(Math.random()-.5)*28),height:12})}
 const rain=env.rain,night=env.night,wind=Math.max(seaWind.value,env.snow*.28)*(.7+.3*Math.sin(now*.00037));windGain.gain.setTargetAtTime(.045+wind*.047+rain*.055,t,.6);windFilter.frequency.setTargetAtTime(260+wind*190+rain*160,t,.8);leafGain.gain.setTargetAtTime(.025+wind*.035+rain*.018,t,.5);rainGain.gain.setTargetAtTime(rain*.30,t,.8);
 if(t>=nextBird){nextBird=t+4+Math.random()*9+rain*13+night*20;if(night<.7&&rain<.8){const near=wildlifeSlots.filter(a=>a.kind==='bird'&&a.site&&a.site.p.distanceToSquared(new T.Vector2(camera.position.x,camera.position.z))<48*48),a=near[Math.floor(Math.random()*near.length)],s=a?{p:a.site.p,height:a.site.height}:chooseSoundSite('bird',48),kind=a?a.species:wildSpecies[Math.floor(Math.random()*4)];if(s)playClip(kind,(.12+Math.random()*.09)*(1-rain*.7),s)}}
