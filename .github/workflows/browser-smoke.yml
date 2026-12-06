@@ -1,0 +1,95 @@
+name: Browser smoke
+on:
+  push:
+    branches: [main]
+    paths: [index.html, sw.js, 'data/**', '.github/workflows/browser-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.56.1 three@0.180.0
+      - run: npx playwright install --with-deps chromium
+      - name: Desktop and mobile browser smoke
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/walks-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node <<'JS'
+          const { chromium, devices } = require('playwright');
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const base = 'http://127.0.0.1:8765';
+          (async () => {
+            const browser = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
+            try {
+              for (const [name, options] of [
+                ['desktop', {viewport: {width: 1024, height: 768}}],
+                ['mobile', devices['Pixel 7']]
+              ]) {
+                const context = await browser.newContext({...options, serviceWorkers: 'block'});
+                const page = await context.newPage();
+                const errors = [];
+                page.on('pageerror', e => errors.push(e.message));
+                // Exercise real local snapshots and real Three.js, without live third-party services.
+                await context.route('**/*', async route => {
+                  const u = new URL(route.request().url());
+                  if (u.origin === base) return route.continue();
+                  const prefix = '/npm/three@0.180.0/';
+                  if (u.hostname === 'cdn.jsdelivr.net' && u.pathname.startsWith(prefix)) {
+                    const relative = u.pathname.slice(prefix.length);
+                    if (/^(build|examples)\/[\w./-]+\.js$/.test(relative) && !relative.includes('..')) {
+                      const file = path.join(process.cwd(), 'node_modules/three', relative);
+                      if (fs.existsSync(file)) return route.fulfill({path: file, contentType: 'application/javascript', headers: {'access-control-allow-origin': '*'}});
+                    }
+                  }
+                  return route.abort();
+                });
+                try {
+                  await page.goto(base, {waitUntil: 'domcontentloaded', timeout: 30000});
+                  await page.locator('body.walking').waitFor({timeout: 180000});
+                  assert.equal(await page.locator('#start').isVisible(), false, 'Preloader must disappear automatically');
+                  assert.match(await page.locator('#area').innerText(), /Большой Фонтан/, 'Real map required, not demo fallback');
+                  assert.ok(await page.locator('#world').isVisible());
+                  if (name === 'mobile') assert.ok(await page.locator('#pad').isVisible(), 'Touch controls required');
+                  await page.locator('#mapOpen').click();
+                  await page.locator('#overview').waitFor({state: 'visible'});
+                  await page.locator('#mapPlus').click();
+                  await page.locator('#mapMinus').click();
+                  await page.locator('#mapClose').click();
+                  await page.locator('#overview').waitFor({state: 'hidden'});
+                  await page.locator('#menu').click();
+                  await page.locator('#settings').waitFor({state: 'visible'});
+                  assert.ok(await page.locator('#refreshGame').isVisible(), 'Manual update must remain available');
+                  await page.locator('#closeSettings').click();
+                  await page.locator('#settings').waitFor({state: 'hidden'});
+                  assert.deepEqual(errors, [], 'Unexpected uncaught browser errors');
+                  console.log(name + ': startup, real map, controls and settings OK');
+                } finally {
+                  await page.screenshot({path: 'smoke-' + name + '.png', timeout: 15000}).catch(() => {});
+                  await context.close();
+                }
+              }
+            } finally {
+              await browser.close();
+            }
+          })().catch(e => { console.error(e); process.exitCode = 1; });
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-smoke-screenshots
+          path: smoke-*.png
+          if-no-files-found: ignore
