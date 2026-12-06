@@ -614,7 +614,7 @@ function route27Corridor(ways,covered){
  for(const e of ways){const t=e.tags||{};if(t.railway!=='tram'||['yard','siding'].includes(t.service))continue;const g=e.geometry;for(let i=1;i<g.length;i++){const a=g[i-1],b=g[i];if(!covered(a)||!covered(b)||!covered({lat:(a.lat+b.lat)/2,lon:(a.lon+b.lon)/2}))continue;if(t.oneway!=='-1')edge(a,b,e.id);if(t.oneway!=='yes')edge(b,a,e.id)}}
  if(!points.size)return null;
  const near=(p)=>[...points].map(([k,q])=>({k,d:q.distanceTo(p)})).filter(v=>v.d<55).sort((a,b)=>a.d-b.d).slice(0,4);
- const first=near(toLocal(anchors[0])),last=near(toLocal(anchors.at(-1))),endKeys=new Set(last.map(x=>x.k));if(!first.length||!last.length)return null;
+ const first=near(toLocal(anchors[0])),last=near(toLocal(anchors.at(-1))),endKeys=new Set(last.filter(x=>x.d<=Math.min(30,last[0].d+12)).map(x=>x.k));if(!first.length||!last.length)return null;
  const dist=new Map(first.map(v=>[v.k,v.d])),prev=new Map(),open=new Set(first.map(v=>v.k));let end=null;
  while(open.size){let u=null,best=Infinity;for(const k of open){if(dist.get(k)<best){best=dist.get(k);u=k}}open.delete(u);if(endKeys.has(u)){end=u;break}for(const e of graph.get(u)||[]){const d=best+e.len;if(d<(dist.get(e.to)??Infinity)){dist.set(e.to,d);prev.set(e.to,{from:u,id:e.id});open.add(e.to)}}}
  if(!end)return null;const ids=[],seq=[end];while(prev.has(seq.at(-1))){const v=prev.get(seq.at(-1));ids.push(v.id);seq.push(v.from)}if(seq.length<2)return null;
