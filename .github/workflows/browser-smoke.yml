@@ -43,6 +43,7 @@ jobs:
               ]) {
                 const context = await browser.newContext({...options, serviceWorkers: 'block'});
                 const page = await context.newPage();
+                page.setDefaultTimeout(90000);
                 const errors = [];
                 const metrics = {profile: name, browser: browser.version(), renderer: 'software SwiftShader; not physical-device FPS'};
                 page.on('pageerror', e => errors.push(e.message));
@@ -73,11 +74,18 @@ jobs:
                   await page.locator('#overview').waitFor({state: 'visible'});
                   await page.locator('#mapPlus').click();
                   await page.locator('#mapMinus').click();
-                  await page.locator('#mapClose').click();
+                  await page.locator('#mapCenter').click();
+                  const map = page.locator('#overviewCanvas');
+                  const bounds = await map.boundingBox();
+                  await map.click({position:{x:bounds.width/2,y:bounds.height/2}});
+                  assert.equal(await page.locator('#mapTravel').isEnabled(),true,'Current map center must be a valid or nearby safe point');
+                  await page.locator('#mapTravel').click();
+                  await page.locator('body.walking').waitFor({timeout:180000});
                   await page.locator('#overview').waitFor({state: 'hidden'});
                   await page.locator('#menu').click();
                   await page.locator('#settings').waitFor({state: 'visible'});
                   assert.ok(await page.locator('#refreshGame').isVisible(), 'Manual update must remain available');
+                  assert.ok(await page.locator('#unstuck').isVisible(), 'Recovery button must be available');
                   await page.locator('#closeSettings').click();
                   await page.locator('#settings').waitFor({state: 'hidden'});
                   metrics.frames = await page.evaluate(() => new Promise(resolve => {
