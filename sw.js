@@ -7,7 +7,7 @@ const modules=['https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js
 const absolute=x=>new URL(x,ROOT).href;
 const isMap=u=>u.origin===ROOT.origin&&u.pathname.startsWith(new URL('data/',ROOT).pathname)&&u.pathname.endsWith('.json')&&!u.search;
 const isAsset=u=>modules.includes(u.href)||(u.hostname==='cdn.jsdelivr.net'&&u.pathname.startsWith('/npm/three@0.180.0/'))||u.hostname==='dl.polyhaven.org';
-async function lookup(name,key){try{return await (await caches.open(name)).match(key)}catch{return undefined}}
+async function lookup(name,key){try{if(!(await caches.has(name)))return undefined;return await (await caches.open(name)).match(key)}catch{return undefined}}
 async function store(name,key,response){try{await (await caches.open(name)).put(key,response.clone())}catch{}}
 async function mapResponse(request){
  const key=request.url;
